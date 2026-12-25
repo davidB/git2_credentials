@@ -14,7 +14,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let dst = tempfile::tempdir()?;
     std::fs::create_dir_all(dst.as_ref())?;
     git2::build::RepoBuilder::new()
-        .branch("master")
+        .branch("master")?
         .fetch_options(fo)
         .clone("git@github.com:davidB/git2_credentials.git", dst.as_ref())?;
     Ok(())
